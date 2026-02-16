@@ -1,0 +1,91 @@
+import validator from "validator";
+import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
+import type { Request, Response } from "express-serve-static-core";
+import userModel from "../models/userModel.ts";
+
+const createToken = (id: string) => {
+  const secret = process.env.JWT_SECRET;
+
+  if (!secret) {
+    throw new Error("JWT_SECRET is not defined");
+  }
+
+  return jwt.sign({ id }, secret);
+};
+
+const RegisterUser = async (req: Request, res: Response): Promise<Response> => {
+  try {
+    const { username, email, password } = req.body;
+
+    // Checking is user already exists
+    const exists = await userModel.findOne({ email });
+
+    if (exists) {
+      return res.json({ success: false, message: "User already exists" });
+    }
+
+    // Validating email format and strong password
+    if (!validator.isEmail(email)) {
+      return res.json({ success: false, message: "Enter valid email" });
+    }
+
+    if (password.length < 8) {
+      return res.json({
+        success: false,
+        message: "Enter a stronger password. 8 characters or more.",
+      });
+    }
+
+    // Hashing user password
+    const salt = await bcrypt.genSalt(10);
+    const hashedPassword = await bcrypt.hash(password, salt);
+
+    // Store data in database
+    const newUser = new userModel({
+      username,
+      email,
+      password: hashedPassword,
+    });
+
+    const user = await newUser.save();
+
+    const token = createToken(user._id);
+    return res.json({ success: true, token });
+  } catch (error: any) {
+    console.error(error);
+    return res.status(500).json({
+      success: false,
+      message: error.message || "Internal Server Error",
+    });
+  }
+};
+
+const LoginUser = async (req: Request, res: Response): Promise<Response> => {
+  try {
+    const { email, password } = req.body;
+
+    const user = await userModel.findOne({ email });
+    if (!user) {
+      return res.json({ success: false, message: "User does not exist" });
+    }
+
+    const isMatch = await bcrypt.compare(password, user.password);
+
+    if (!isMatch) {
+      return res.json({ success: false, message: "Wrong password" });
+    }
+
+    const token = createToken(user._id);
+    return res.json({ success: true, token });
+
+  } catch (error: any) {
+    console.error(error);
+    return res.status(500).json({
+      success: false,
+      message: error.message || "Internal Server Error",
+    });
+  }
+};
+
+export { RegisterUser, LoginUser }
