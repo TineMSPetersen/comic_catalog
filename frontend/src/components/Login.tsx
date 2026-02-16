@@ -12,8 +12,6 @@ const Login = ({ backendUrl }: { backendUrl: string }) => {
     e.preventDefault();
 
     try {
-      console.log("Form input: ", username, email, password)
-
       if (currentState === "Register") {
         const response = await axios.post(backendUrl + "/api/user/register", {
           username,

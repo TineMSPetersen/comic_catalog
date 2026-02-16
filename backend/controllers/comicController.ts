@@ -1,7 +1,7 @@
 import type { Request, Response } from "express-serve-static-core";
 import comicModel from "../models/comicModel.ts";
 
-const addComic = async (req: Request, res: Response): Promise<void> => {
+const AddComic = async (req: Request, res: Response): Promise<void> => {
   try {
     const { title, author, picture, chapterCount } = req.body;
 
@@ -22,7 +22,7 @@ const addComic = async (req: Request, res: Response): Promise<void> => {
   }
 }
 
-const listComics = async (req: Request, res: Response): Promise<void> => {
+const ListComics = async (req: Request, res: Response): Promise<void> => {
   try {
     const comics = await comicModel.find();
 
@@ -39,7 +39,7 @@ const listComics = async (req: Request, res: Response): Promise<void> => {
   }
 }
 
-const chapterCount = async (req: Request, res: Response): Promise<void> => {
+const ChapterCount = async (req: Request, res: Response): Promise<void> => {
   try {
     const { comicId, chapterCount, currentChapter } = req.body;
 
@@ -69,7 +69,7 @@ const chapterCount = async (req: Request, res: Response): Promise<void> => {
   }
 }
 
-const setFavorite = async (req: Request, res: Response): Promise<void> => {
+const SetFavorite = async (req: Request, res: Response): Promise<void> => {
   try {
     const { comicId } = req.body;
 
@@ -89,7 +89,7 @@ const setFavorite = async (req: Request, res: Response): Promise<void> => {
   }
 } 
 
-const changeStatus = async (req: Request, res: Response): Promise<void> => {
+const ChangeStatus = async (req: Request, res: Response): Promise<void> => {
   try {
     const { comicId, status } = req.body;
 
@@ -116,4 +116,4 @@ const changeStatus = async (req: Request, res: Response): Promise<void> => {
 }
 
 
-export { addComic, listComics, chapterCount, setFavorite, changeStatus }
+export { AddComic, ListComics, ChapterCount, SetFavorite, ChangeStatus }

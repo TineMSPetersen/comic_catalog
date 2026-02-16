@@ -14,10 +14,9 @@ const createToken = (id: string) => {
   jwt.sign({ id }, secret);
 };
 
-const registerUser = async (req: Request, res: Response): Promise<void> => {
+const RegisterUser = async (req: Request, res: Response): Promise<void> => {
   try {
     const { username, email, password } = req.body;
-    console.log(username, email, password)
 
     // Checking is user already exists
     const exists = await userModel.findOne({ email });
@@ -65,4 +64,31 @@ const registerUser = async (req: Request, res: Response): Promise<void> => {
   }
 };
 
-export { registerUser }
+const LoginUser = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const { email, password } = req.body;
+
+    const user = await userModel.findOne({email});
+    if (!user) {
+      res.json({success: false, message: "User does not exist"})
+    }
+
+    const isMatch = await bcrypt.compare(password, user.password);
+
+    if (isMatch) {
+      const token = createToken(user._id)
+      res.json({success: true, token})
+    } else {
+      res.json({success: false, message: "Wrong password"})
+    }
+
+  } catch (error: any) {
+    console.error(error);
+    res.status(500).json({
+      success: false,
+      message: error.message || "Internal Server Error",
+    });
+  }
+}
+
+export { RegisterUser, LoginUser }

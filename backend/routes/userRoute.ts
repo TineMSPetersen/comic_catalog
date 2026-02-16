@@ -1,8 +1,9 @@
 import express from "express"
-import { registerUser } from "../controllers/userController.ts";
+import { LoginUser, RegisterUser } from "../controllers/userController.ts";
 
 const userRouter = express.Router();
 
-userRouter.post('/register', registerUser);
+userRouter.post('/register', RegisterUser);
+userRouter.post('/login', LoginUser);
 
 export default userRouter

@@ -1,12 +1,12 @@
 import express from "express"
-import { addComic, changeStatus, chapterCount, listComics, setFavorite } from "../controllers/comicController.ts"
+import { AddComic, ChangeStatus, ChapterCount, ListComics, SetFavorite } from "../controllers/comicController.ts"
 
 const comicRouter = express.Router();
 
-comicRouter.post('/addcomic', addComic);
-comicRouter.get('/listcomics', listComics);
-comicRouter.post('/chaptercount', chapterCount);
-comicRouter.post('/setfavorite', setFavorite)
-comicRouter.post('/changestatus', changeStatus)
+comicRouter.post('/addcomic', AddComic);
+comicRouter.get('/listcomics', ListComics);
+comicRouter.post('/chaptercount', ChapterCount);
+comicRouter.post('/setfavorite', SetFavorite)
+comicRouter.post('/changestatus', ChangeStatus)
 
 export default comicRouter
