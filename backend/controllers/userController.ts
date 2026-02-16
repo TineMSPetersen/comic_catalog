@@ -68,7 +68,7 @@ const LoginUser = async (req: Request, res: Response): Promise<void> => {
   try {
     const { email, password } = req.body;
 
-    const user = await userModel.findOne({email});
+    const user = await userModel.findOne({ email });
     if (!user) {
       res.json({success: false, message: "User does not exist"})
     }

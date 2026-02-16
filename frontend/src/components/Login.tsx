@@ -20,7 +20,7 @@ const Login: React.FC<LoginProps> = ({ backendUrl, setToken }) => {
       if (currentState === "Register") {
         const response = await axios.post(backendUrl + "/api/user/register", {
           username,
-          email,
+          email: email.toLowerCase(),
           password,
         });
 
