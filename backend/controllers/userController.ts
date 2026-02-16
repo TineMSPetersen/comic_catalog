@@ -11,7 +11,7 @@ const createToken = (id: string) => {
     throw new Error("JWT_SECRET is not defined");
   }
 
-  jwt.sign({ id }, secret);
+  return jwt.sign({ id }, secret);
 };
 
 const RegisterUser = async (req: Request, res: Response): Promise<void> => {

@@ -1,7 +1,12 @@
 import axios from "axios";
 import { useState } from "react";
 
-const Login = ({ backendUrl }: { backendUrl: string }) => {
+interface LoginProps {
+  backendUrl: string;
+  setToken: React.Dispatch<React.SetStateAction<string | null>>;
+}
+
+const Login: React.FC<LoginProps> = ({ backendUrl, setToken }) => {
   const [currentState, setCurrentState] = useState("Register");
 
   const [username, setUsername] = useState("");
@@ -20,7 +25,8 @@ const Login = ({ backendUrl }: { backendUrl: string }) => {
         });
 
         if (response.data.success) {
-          console.log("Success")
+          setToken(response.data.token);
+          localStorage.setItem("token", response.data.token);
         } else {
           console.log(response.data.message);
         }
@@ -30,8 +36,11 @@ const Login = ({ backendUrl }: { backendUrl: string }) => {
           password,
         });
 
+        console.log(response.data);
+
         if (response.data.success) {
-          console.log("Success")
+          setToken(response.data.token);
+          localStorage.setItem("token", response.data.token);
         } else {
           console.log(response.data.message);
         }
@@ -95,7 +104,11 @@ const Login = ({ backendUrl }: { backendUrl: string }) => {
             {currentState}
           </button>
           <p
-            onClick={() => setCurrentState(prev => (prev === "Register" ? "Login" : "Register"))}
+            onClick={() =>
+              setCurrentState((prev) =>
+                prev === "Register" ? "Login" : "Register",
+              )
+            }
             className="underline text-gray-500 cursor-pointer"
           >
             Already have an account? Login here
