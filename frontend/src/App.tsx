@@ -2,6 +2,7 @@ import { Route, Routes } from "react-router-dom";
 import Login from "./components/Login";
 import Dashboard from "./components/Dashboard";
 import { useState } from "react";
+import { ToastContainer } from "react-toastify";
 
 const App = () => {
   const backendUrl = import.meta.env.VITE_BACKEND_URL;
@@ -21,6 +22,19 @@ const App = () => {
           </Routes>
         </div>
       )}
+
+      <ToastContainer
+          position="top-right"
+          autoClose={5000}
+          hideProgressBar={false}
+          newestOnTop={false}
+          closeOnClick={false}
+          rtl={false}
+          pauseOnFocusLoss
+          draggable
+          pauseOnHover
+          theme="light"
+        />
     </>
   );
 };

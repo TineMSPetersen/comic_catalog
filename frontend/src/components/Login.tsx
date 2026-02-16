@@ -1,5 +1,6 @@
 import axios from "axios";
 import { useState } from "react";
+import { toast } from "react-toastify";
 
 interface LoginProps {
   backendUrl: string;
@@ -27,8 +28,10 @@ const Login: React.FC<LoginProps> = ({ backendUrl, setToken }) => {
         if (response.data.success) {
           setToken(response.data.token);
           localStorage.setItem("token", response.data.token);
+          toast.success("User created!")
         } else {
           console.log(response.data.message);
+          toast.error(response.data.message)
         }
       } else {
         const response = await axios.post(backendUrl + "/api/user/login", {
@@ -36,17 +39,17 @@ const Login: React.FC<LoginProps> = ({ backendUrl, setToken }) => {
           password,
         });
 
-        console.log(response.data);
-
         if (response.data.success) {
           setToken(response.data.token);
           localStorage.setItem("token", response.data.token);
         } else {
           console.log(response.data.message);
+          toast.error(response.data.message)
         }
       }
     } catch (error: any) {
       console.log(error);
+      toast.error(error)
     }
   };
 
