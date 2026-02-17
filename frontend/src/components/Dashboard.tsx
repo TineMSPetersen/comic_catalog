@@ -120,18 +120,8 @@ const Dashboard = () => {
     };
 
   return (
-    <div className="bg-gray-100 w-full h-screen px-10 py-5">
-      <div className="flex justify-end">
-        <section className="flex items-center gap-2 bg-white outline-1 outline-black rounded-2xl max-w-fit px-4 py-2 cursor-pointer">
-          <img src={assets.star} alt="" /> <p>Favorites</p>
-        </section>
-      </div>
-
+      <div>
       <header className="flex flex-col gap-2 mb-5">
-        <section className="flex gap-2">
-          <img src={assets.book} alt="" />
-          <h1 className="text-3xl">Comic Catalog</h1>
-        </section>
         <section className="bg-gray-300 px-2 py-2 outline-1 outline-black rounded-2xl flex flex-wrap gap-2 justify-center">
           <button
             onClick={() => setFilter("All")}
