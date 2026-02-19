@@ -30,6 +30,7 @@ const UserProfile: React.FC<UserProfileProps> = ({ backendUrl }) => {
   const { username } = useParams();
   const [userData, setUserData] = useState<User | null>(null);
   const [userComics, setUserComics] = useState<Comic[]>([]);
+  const [comicFilter, setComicFilter] = useState("all");
 
   const fetchUserData = async () => {
     try {
@@ -57,7 +58,6 @@ const UserProfile: React.FC<UserProfileProps> = ({ backendUrl }) => {
       });
 
       if (response.data.success) {
-        console.log(response.data.comicsData);
         setUserComics(response.data.comicsData);
       }
     } catch (error: any) {
@@ -65,6 +65,24 @@ const UserProfile: React.FC<UserProfileProps> = ({ backendUrl }) => {
       console.error(error);
     }
   };
+
+  const handleFilterChange = (e) => {
+    setComicFilter(e.target.value);
+  };
+
+  const filteredComics = userComics.filter((comic) => {
+    if (!userData) return false;
+
+    const userComic = userData.comics.find((c) => c.comic_id === comic._id);
+
+    if (!userComic) return false;
+
+    if (comicFilter === "all") return true;
+
+    return userComic.status === comicFilter;
+  });
+
+
 
   useEffect(() => {
     fetchUserData();
@@ -80,27 +98,31 @@ const UserProfile: React.FC<UserProfileProps> = ({ backendUrl }) => {
 
   const statusConfig = {
     complete: {
+      text: "Complete",
       bg: "bg-green-300",
       outline: "outline-green-950",
-      text: "text-green-950",
+      color: "text-green-950",
       icon: assets.openBook,
     },
     reading: {
+      text: "Reading",
       bg: "bg-blue-300",
       outline: "outline-blue-950",
-      text: "text-blue-950",
+      color: "text-blue-950",
       icon: assets.book,
     },
     paused: {
+      text: "Paused",
       bg: "bg-yellow-300",
       outline: "outline-yellow-950",
-      text: "text-yellow-950",
+      color: "text-yellow-950",
       icon: assets.pause,
     },
     later: {
+      text: "Later",
       bg: "bg-purple-300",
       outline: "outline-purple-950",
-      text: "text-purple-950",
+      color: "text-purple-950",
       icon: assets.clock,
     },
   };
@@ -129,17 +151,22 @@ const UserProfile: React.FC<UserProfileProps> = ({ backendUrl }) => {
             <label className="" htmlFor="filter">
               Filter:
             </label>
-            <select id="filter" name="filter">
+            <select
+              id="filter"
+              name="filter"
+              value={comicFilter}
+              onChange={handleFilterChange}
+            >
               <option value="all">All</option>
               <option value="reading">Reading</option>
               <option value="complete">Complete</option>
               <option value="later">Later</option>
-              <option value="on hold">On hold</option>
+              <option value="paused">On hold</option>
             </select>
           </form>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-          {userComics.map((comic, index) => {
+          {filteredComics.map((comic, index) => {
             // Find matching user comic entry (for status)
             const userComic = userData?.comics.find(
               (c: any) => c.comic_id === comic._id,
@@ -158,10 +185,10 @@ const UserProfile: React.FC<UserProfileProps> = ({ backendUrl }) => {
 
                   <section
                     className={`flex py-1 px-2 rounded-xl gap-2 items-center outline-1 
-            ${status.bg} ${status.outline} ${status.text}`}
+            ${status.bg} ${status.outline} ${status.color}`}
                   >
                     <img src={status.icon} width={20} />
-                    <p>{userComic.status}</p>
+                    <p>{status.text}</p>
                   </section>
                 </div>
               </div>
