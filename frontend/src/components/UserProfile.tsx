@@ -165,6 +165,7 @@ const UserProfile: React.FC<UserProfileProps> = ({ backendUrl }) => {
             </select>
           </form>
         </div>
+        <p className="text-gray-600 mb-2">Showing: {filteredComics.length} comics {comicFilter != "all" ? `- Filtered by status: ${comicFilter}` : ""}</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
           {filteredComics.map((comic, index) => {
             // Find matching user comic entry (for status)
