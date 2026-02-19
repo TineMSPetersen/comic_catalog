@@ -23,7 +23,7 @@ const App = () => {
             <Navbar />
             <Routes>
               <Route path="/" element={<Dashboard />} />
-              <Route path="/profile" element={<UserProfile />} />
+              <Route path="/profile/:username" element={<UserProfile backendUrl={backendUrl} />} />
             </Routes>
           </div>
         </div>

@@ -3,6 +3,7 @@ import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import type { Request, Response } from "express-serve-static-core";
 import userModel from "../models/userModel.ts";
+import comicModel from "../models/comicModel.ts";
 
 const createToken = (id: string) => {
   const secret = process.env.JWT_SECRET;
@@ -78,7 +79,6 @@ const LoginUser = async (req: Request, res: Response): Promise<Response> => {
 
     const token = createToken(user._id);
     return res.json({ success: true, token });
-
   } catch (error: any) {
     console.error(error);
     return res.status(500).json({
@@ -88,4 +88,39 @@ const LoginUser = async (req: Request, res: Response): Promise<Response> => {
   }
 };
 
-export { RegisterUser, LoginUser }
+const GetUserData = async (req: Request, res: Response): Promise<Response> => {
+  try {
+    let { username } = req.body;
+    
+
+    if (!username || typeof username !== "string") {
+      return res
+        .status(400)
+        .json({ success: false, message: "Invalid username" });
+    }
+
+    username = username.toLowerCase();
+    const userData = await userModel
+      .findOne(
+        { username: { $regex: `^${username}$`, $options: "i" } },
+        { username: 1, avatar: 1, comics: 1, readinglists: 1, _id: 0 }
+      )
+      .lean();
+
+    if (!userData) {
+      return res
+        .status(404)
+        .json({ success: false, message: "User not found" });
+    }
+
+    return res.json({ success: true, userData });
+  } catch (error: any) {
+    console.error(error);
+    return res.status(500).json({
+      success: false,
+      message: error.message || "Internal Server Error",
+    });
+  }
+};
+
+export { RegisterUser, LoginUser, GetUserData };
