@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { assets } from "../assets/assets";
 import axios from "axios";
 import { useEffect, useState } from "react";
@@ -31,6 +31,8 @@ const UserProfile: React.FC<UserProfileProps> = ({ backendUrl }) => {
   const [userData, setUserData] = useState<User | null>(null);
   const [userComics, setUserComics] = useState<Comic[]>([]);
   const [comicFilter, setComicFilter] = useState("all");
+
+  const navigate = useNavigate();
 
   const fetchUserData = async () => {
     try {
@@ -135,11 +137,14 @@ const UserProfile: React.FC<UserProfileProps> = ({ backendUrl }) => {
             className="w-20 h-20 rounded-full outline-black outline-1"
             src={userData?.avatar}
           />
+          <div>
+            
+          </div>
           <h2 className="text-3xl">@{userData?.username}</h2>
         </div>
 
         {thisUser ? (
-          <p className="underline cursor-pointer">Edit Profile</p>
+          <p onClick={() => navigate('/profile/editprofile')} className="underline cursor-pointer">Edit Profile</p>
         ) : (
           <div></div>
         )}

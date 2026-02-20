@@ -5,6 +5,7 @@ import { useState } from "react";
 import { ToastContainer } from "react-toastify";
 import Navbar from "./components/Navbar";
 import UserProfile from "./components/UserProfile";
+import EditProfile from "./pages/EditProfile";
 
 const App = () => {
   const backendUrl = import.meta.env.VITE_BACKEND_URL;
@@ -24,6 +25,7 @@ const App = () => {
             <Routes>
               <Route path="/" element={<Dashboard />} />
               <Route path="/profile/:username" element={<UserProfile backendUrl={backendUrl} />} />
+              <Route path="/profile/editprofile" element={<EditProfile backendUrl={backendUrl} token={token} />} />
             </Routes>
           </div>
         </div>

@@ -93,8 +93,6 @@ const GetMultipleComics = async (req: Request, res: Response): Promise<Response>
         message: "No comics found for the given IDs",
       });
     }
-
-    console.log(comicsData)
     return res.json({ success: true, comicsData });
 
   } catch (error: any) {
