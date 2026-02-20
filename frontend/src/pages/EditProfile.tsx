@@ -1,4 +1,6 @@
-import React, { useState } from "react";
+import axios from "axios";
+import React, { useEffect, useState } from "react";
+import { toast } from "react-toastify";
 
 type EditProfileProps = {
   backendUrl: string;
@@ -6,33 +8,76 @@ type EditProfileProps = {
 };
 
 const EditProfile: React.FC<EditProfileProps> = ({ backendUrl, token }) => {
-  const userId = "";
+  const userId = "6996e9c536670d38541ae54f";
 
-  const [name, setName] = useState("");
+  const [username, setUserName] = useState("");
   const [email, setEmail] = useState("");
   const [avatar, setAvatar] = useState("");
-  const [currentAvatar, setCurrentAvatar] = useState("");
+  const [currentAvatar, setCurrentAvatar] = useState("https://images.pexels.com/photos/7212714/pexels-photo-7212714.jpeg");
 
   const [currentPassword, setcurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
 
   const [changingPassword, setChangingPassword] = useState(false);
 
+  const fetchUserData = async () => {
+    try {
+      const response = await axios.post(`${backendUrl}/api/user/getedituserdata`, {
+        userId,
+      });
+
+      if (response.data.success) {
+        setUserName(response.data.userData.username);
+        setEmail(response.data.userData.email);
+        setAvatar(response.data.userData.avatar);
+        setCurrentAvatar(response.data.userData.avatar);
+      }
+    } catch (error: any) {
+      toast.error(error);
+      console.error(error);
+    }
+  };
+
+  const onSubmitHandler = async (e) => {
+    e.preventDefault();
+
+    console.log(newPassword)
+    
+    try {
+
+      const response = await axios.post(`${backendUrl}/api/user/edituser`, {
+        userId, username, email, avatar, changingPassword, password: currentPassword, newPassword
+      });
+
+      if (response.data.success) {
+        toast.success("User info updated")
+        fetchUserData();
+      }
+    } catch (error: any) {
+      console.log(error)
+      toast.error(error.message)
+    }
+  }
+
+  useEffect(() => {
+    fetchUserData();
+  }, []);
+
   return (
     <div>
       <h1 className="text-3xl mb-5">Edit Profile</h1>
-      <form className="flex flex-col gap-5" action="">
+      <form onSubmit={onSubmitHandler} className="flex flex-col gap-5">
         <div>
           <label className="text-xl block mb-1" htmlFor="username">
             Username:
           </label>
           <input
             className="py-1 px-2 outline-1 outline-black rounded-lg"
-            onChange={(e) => setName(e.target.value)}
+            onChange={(e) => setUserName(e.target.value)}
             type="text"
             name="username"
             id="username"
-            value={name}
+            value={username}
           />
         </div>
         <div>

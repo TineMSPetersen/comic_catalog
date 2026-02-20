@@ -11,7 +11,7 @@ export interface IUser {
 
 const userComicSchema = new Schema({
   comic_id: { type: String, required: true },
-  status: { type: String, enum: ["reading", "completed", "paused"], default: "reading" },
+  status: { type: String, enum: ["reading", "complete", "paused"], default: "reading" },
   chosenChapters: { type: [Number], default: [] }
 }, { _id: true });
 
