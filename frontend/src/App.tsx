@@ -21,18 +21,18 @@ const App = () => {
       ) : (
         <div>
           <div className="bg-gray-100 w-full h-screen px-10 py-5">
-            <Navbar />
+            <Navbar token={token} />
             <Routes>
               <Route path="/" element={<Dashboard />} />
               <Route path="/profile/:username" element={<UserProfile backendUrl={backendUrl} />} />
-              <Route path="/profile/editprofile" element={<EditProfile backendUrl={backendUrl} token={token} />} />
+              <Route path="/profile/editprofile" element={<EditProfile backendUrl={backendUrl} token={token} setToken={setToken} />} />
             </Routes>
           </div>
         </div>
       )}
 
       <ToastContainer
-        position="top-right"
+        position="bottom-right"
         autoClose={5000}
         hideProgressBar={false}
         newestOnTop={false}

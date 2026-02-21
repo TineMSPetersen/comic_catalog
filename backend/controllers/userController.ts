@@ -3,16 +3,36 @@ import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import type { Request, Response } from "express-serve-static-core";
 import userModel from "../models/userModel.ts";
-import comicModel from "../models/comicModel.ts";
 
-const createToken = (id: string) => {
+const createToken = (id: string, username: string) => {
   const secret = process.env.JWT_SECRET;
 
   if (!secret) {
     throw new Error("JWT_SECRET is not defined");
   }
 
-  return jwt.sign({ id }, secret);
+  return jwt.sign({ userId: id, username }, secret, { expiresIn: "7d" });
+};
+
+const GenerateToken = async (req: Request, res: Response): Promise<Response> => {
+  try {
+    const { userId, username } = req.body;
+
+    if (!userId || !username) {
+      return res.json({ success: false, message: "Invalid data" });
+    }
+
+    const token = createToken(userId, username);
+
+    return res.json({ success: true, token });
+
+  } catch (error: any) {
+    console.error(error);
+    return res.status(500).json({
+      success: false,
+      message: error.message || "Internal Server Error",
+    });
+  }
 };
 
 const RegisterUser = async (req: Request, res: Response): Promise<Response> => {
@@ -51,7 +71,7 @@ const RegisterUser = async (req: Request, res: Response): Promise<Response> => {
 
     const user = await newUser.save();
 
-    const token = createToken(user._id);
+    const token = createToken(user._id, user.username);
     return res.json({ success: true, token });
   } catch (error: any) {
     console.error(error);
@@ -77,7 +97,7 @@ const LoginUser = async (req: Request, res: Response): Promise<Response> => {
       return res.json({ success: false, message: "Wrong password" });
     }
 
-    const token = createToken(user._id);
+    const token = createToken(user._id, user.username);
     return res.json({ success: true, token });
   } catch (error: any) {
     console.error(error);
@@ -221,4 +241,4 @@ const EditUserData = async (req: Request, res: Response): Promise<Response> => {
   }
 };
 
-export { RegisterUser, LoginUser, GetUserData, GetEditUserData, EditUserData };
+export { GenerateToken, RegisterUser, LoginUser, GetUserData, GetEditUserData, EditUserData };
