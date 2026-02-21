@@ -1,5 +1,6 @@
-import { Request, Response, NextFunction } from "express";
-import jwt, { JwtPayload } from "jsonwebtoken";
+import type { Request, Response, NextFunction } from "express";
+import jwt from "jsonwebtoken";
+import type { JwtPayload } from "jsonwebtoken";
 
 const authUser = async (req: Request, res: Response, next: NextFunction) => {
   const authHeader = req.headers.authorization;

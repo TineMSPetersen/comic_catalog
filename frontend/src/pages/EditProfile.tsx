@@ -24,7 +24,7 @@ const EditProfile: React.FC<EditProfileProps> = ({ backendUrl, token }) => {
     try {
       const response = await axios.post(`${backendUrl}/api/user/getedituserdata`, {
         userId,
-      });
+      }, { headers: { Authorization: `Bearer ${token}` } });
 
       if (response.data.success) {
         setUserName(response.data.userData.username);
@@ -47,7 +47,7 @@ const EditProfile: React.FC<EditProfileProps> = ({ backendUrl, token }) => {
 
       const response = await axios.post(`${backendUrl}/api/user/edituser`, {
         userId, username, email, avatar, changingPassword, password: currentPassword, newPassword
-      });
+      }, { headers: { Authorization: `Bearer ${token}` } });
 
       if (response.data.success) {
         toast.success("User info updated")
