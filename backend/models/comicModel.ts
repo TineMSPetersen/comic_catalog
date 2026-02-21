@@ -4,10 +4,8 @@ export interface IComic {
   title: string;
   author: string[];
   picture: string;
-  status: string;
   chapterCount: number;
-  currentChapter: number;
-  favorite: boolean;
+  specialsCount: number;
 }
 
 const comicSchema = new Schema<IComic>(
@@ -15,10 +13,8 @@ const comicSchema = new Schema<IComic>(
     title: { type: String, required: true },
     author: { type: [String], default: ["No author listed"] },
     picture: { type: String, required: true },
-    status: { type: String, default: "Later"},
     chapterCount: {type: Number, default: 1},
-    currentChapter: {type: Number, default: 0},
-    favorite: { type: Boolean, default: false}
+    specialsCount: { type: Number, default: 0 },
   },
   { timestamps: true }
 )

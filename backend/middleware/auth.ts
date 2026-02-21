@@ -1,5 +1,6 @@
-import { Request, Response, NextFunction } from "express";
-import jwt, { JwtPayload } from "jsonwebtoken";
+import type { Request, Response, NextFunction } from "express";
+import jwt from "jsonwebtoken";
+import type { JwtPayload } from "jsonwebtoken";
 
 const authUser = async (req: Request, res: Response, next: NextFunction) => {
   const authHeader = req.headers.authorization;
@@ -15,7 +16,7 @@ const authUser = async (req: Request, res: Response, next: NextFunction) => {
       process.env.JWT_SECRET as string
     ) as JwtPayload;
 
-    req.body.userId = decoded.id;
+    req.body.userId = (decoded as any).userId;
     next();
   } catch (error) {
     if (error instanceof Error) {
