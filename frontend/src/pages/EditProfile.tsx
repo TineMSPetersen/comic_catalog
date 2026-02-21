@@ -33,12 +33,12 @@ const EditProfile: React.FC<EditProfileProps> = ({ backendUrl, token }) => {
         setCurrentAvatar(response.data.userData.avatar);
       }
     } catch (error: any) {
-      toast.error(error);
+      toast.error(error.response?.data?.message);
       console.error(error);
     }
   };
 
-  const onSubmitHandler = async (e) => {
+  const onSubmitHandler = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     console.log(newPassword)
@@ -55,7 +55,7 @@ const EditProfile: React.FC<EditProfileProps> = ({ backendUrl, token }) => {
       }
     } catch (error: any) {
       console.log(error)
-      toast.error(error.message)
+      toast.error(error.response?.data?.message)
     }
   }
 

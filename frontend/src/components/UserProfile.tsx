@@ -44,7 +44,7 @@ const UserProfile: React.FC<UserProfileProps> = ({ backendUrl }) => {
         setUserData(response.data.userData);
       }
     } catch (error: any) {
-      toast.error(error);
+      toast.error(error.response?.data?.message);
       console.error(error);
     }
   };
@@ -63,12 +63,12 @@ const UserProfile: React.FC<UserProfileProps> = ({ backendUrl }) => {
         setUserComics(response.data.comicsData);
       }
     } catch (error: any) {
-      toast.error(error);
+      toast.error(error.response?.data?.message);
       console.error(error);
     }
   };
 
-  const handleFilterChange = (e) => {
+  const handleFilterChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     setComicFilter(e.target.value);
   };
 
