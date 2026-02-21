@@ -21,7 +21,7 @@ const App = () => {
       ) : (
         <div>
           <div className="bg-gray-100 w-full h-screen px-10 py-5">
-            <Navbar token={token} />
+            <Navbar setToken={setToken} token={token} />
             <Routes>
               <Route path="/" element={<Dashboard />} />
               <Route path="/profile/:username" element={<UserProfile backendUrl={backendUrl} />} />
